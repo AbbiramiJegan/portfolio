@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abbirami Jegan | Portfolio</title>
+
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <div class="social-floating">
+    <a href="https://www.linkedin.com/in/abbirami-jegan-a88832232/" class="social-bubble" title="LinkedIn">
+      <ion-icon name="logo-linkedin"></ion-icon>
+    </a>
+    <a href="https://medium.com/@abbirami.vnr" class="social-bubble" title="Medium">
+      <img src="assets/images/medium.svg" alt="Medium" style="width: 24px; height: 24px;">
+    </a>
+    <a href="mailto:ajeg0001@student.monash.edu" class="social-bubble" title="Email">
+      <ion-icon name="mail-outline"></ion-icon>
+    </a>
+  </div>
+
+  <main class="main-container">
+
+    <div class="bento-grid" id="bento-dashboard">
+
+      <div class="bento-card profile-card dark-card">
+        <div class="profile-header">
+          <div class="avatar-wrapper">
+            <figure class="avatar-box">
+              <img src="./assets/images/avatar.png" alt="Abbirami Jegan">
+            </figure>
+            <div class="online-status"></div>
+          </div>
+          <div class="profile-info">
+            <h1 class="name">Abbirami Jegan</h1>
+            <p class="role">Freelance Fullstack Developer</p>
+            <!-- <div class="separator-short"></div> -->
+            <span>I’m a Full-Stack Developer & ML Engineer. I build scalable apps and intelligent systems that solve
+              real problems. Let's make something impactful together!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card grey-card resume-card skills-wrapper" onclick="openPage('resume')">
+
+        <h2 class="h2 skills-title" style="color: var(--col-forest); background: rgba(26, 67, 20, 0.05); text-align: center">
+          Work Experience
+        </h2>
+
+        <div class="chart-box">
+          <canvas id="resumeChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bento-card nav-card purple-card portfolio-card" onclick="openPage('portfolio')">
+        <div class="card-content">
+          <div class="icon-box big-icon"><ion-icon name="easel-outline"></ion-icon></div>
+          <h2 class="h2">Portfolio</h2>
+        </div>
+      </div>
+
+      <div class="bento-card dark-card skills-card skills-wrapper">
+        <h2 class="h2 skills-title">Core Skills</h2>
+
+        <div class="chart-box">
+          <canvas id="skillsChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bento-card nav-card green-card about-card" onclick="openPage('about')">
+        <div class="card-content">
+          <div class="icon-box big-icon"><ion-icon name="help-circle-outline"></ion-icon></div>
+          <h2 class="h2">What I Do?</h2>
+        </div>
+      </div>
+
+      <div class="bento-card nav-card pink-card contact-card" onclick="openPage('contact')">
+        <div class="card-content">
+          <div class="icon-box big-icon"><ion-icon name="paper-plane-outline"></ion-icon></div>
+          <h2 class="h2">Contact</h2>
+        </div>
+      </div>
+
+      <div class="bento-card github-card dark-card">
+        <div class="github-header">
+          <div class="icon-text">
+            <ion-icon name="logo-github"></ion-icon>
+            <span>Contributions</span>
+          </div>
+        </div>
+        <div class="github-chart">
+          <img src="https://ghchart.rshah.org/F2C94C/AbbiramiJegan" alt="GitHub Contributions">
+        </div>
+      </div>
+
+      <div class="bento-card nav-card yellow-card blog-card" onclick="openPage('blog')">
+        <div class="card-content">
+          <h2 class="h2 vertical-text">Blog</h2>
+          <div class="icon-box huge-icon"><ion-icon name="newspaper-outline"></ion-icon></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="page-overlay" class="page-overlay">
+
+      <button class="back-btn" onclick="closePage()">
+        <ion-icon name="arrow-back-outline"></ion-icon> Back to Dashboard
+      </button>
+
+      <article class="content-page" id="about">
+        <header>
+          <h2 class="h2 article-title">About Me</h2>
+        </header>
+        <section class="about-text">
+          <p>I am a Freelance Full-Stack Developer & Machine Learning Engineer based in Sacramento. I take projects from
+            concept to deployment, creating scalable, robust, and efficient systems.</p>
+          <p>My passion lies in bridging the gap between complex backend logic and beautiful, intuitive frontend
+            interfaces.</p>
+        </section>
+        <section class="service-list">
+          <div class="service-item">
+            <div class="icon-box big-icon"><ion-icon name="code-slash-outline"></ion-icon></div>
+            <div>
+              <h3 class="service-item-title">Web Development</h3>
+              <p class="service-item-text">Building fast, responsive, and secure websites using modern frameworks.</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="icon-box big-icon"><ion-icon name="analytics-outline"></ion-icon></div>
+            <div>
+              <h3 class="service-item-title">Machine Learning</h3>
+              <p class="service-item-text">Developing custom AI models for computer vision and data analysis.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <article class="content-page" id="resume">
+        <header class="resume-header">
+          <div class="header-left">
+            <div class="icon-box big-icon"><ion-icon name="briefcase-outline"></ion-icon></div>
+            <h3 class="h3">Work Experience</h3>
+          </div>
+          <a href="./assets/documents/Abbirami Jegan Resume.pdf" class="download-btn" download>
+            <ion-icon name="cloud-download-outline"></ion-icon> Download Full CV
+          </a>
+        </header>
+
+        <section class="timeline">
+          <div class="timeline-item">
+            <h4 class="timeline-item-title">Machine Learning Engineer Intern</h4>
+            <div class="timeline-meta">
+              <span class="timeline-company">Selangor Human Resource Development Centre (SHRDC)</span>
+              <span class="timeline-date">Nov 2024 — Present</span>
+            </div>
+            <ul class="timeline-list-bullets">
+              <li>Developed an AI-powered carton model number inspection system for <strong>Panasonic</strong> using
+                Python, OpenCV, and Streamlit.</li>
+              <li>Built a YOLOv8-based car part presence checker for <strong>Perodua</strong> with automated visual
+                inspection.</li>
+              <li>Prototyped a smart quality assurance system with AR glasses, integrating YOLO and CNN models.</li>
+              <li>Created a PPE compliance computer vision system triggering real-time alerts.</li>
+              <li>Designed a wood defect detection system using vector embeddings.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <h4 class="timeline-item-title">Data Analyst Intern</h4>
+            <div class="timeline-meta">
+              <span class="timeline-company">Beam Mobility, Malaysia</span>
+              <span class="timeline-date">Nov 2023 – Feb 2024</span>
+            </div>
+            <ul class="timeline-list-bullets">
+              <li>Conducted large-scale data analysis using Python and R, informing 2024 strategic decisions.</li>
+              <li>Built interactive dashboards using Tableau and Vega-Lite, improving reporting efficiency by 30%.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <h4 class="timeline-item-title">Data Analyst Intern</h4>
+            <div class="timeline-meta">
+              <span class="timeline-company">BRAD Banish, Remote</span>
+              <span class="timeline-date">Oct 2023 – Mar 2024</span>
+            </div>
+            <ul class="timeline-list-bullets">
+              <li>Analysed coupon redemption using Python and SQL, optimising marketing strategy.</li>
+              <li>Automated data collection using Selenium, reducing manual effort by 40%.</li>
+              <li>Created PowerBI dashboards to track campaign performance.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <h4 class="timeline-item-title">Front-End Development Intern</h4>
+            <div class="timeline-meta">
+              <span class="timeline-company">FrogAsia, Malaysia</span>
+              <span class="timeline-date">Jun 2024 – Jul 2024</span>
+            </div>
+            <ul class="timeline-list-bullets">
+              <li>Designed responsive education websites using HTML, CSS, JavaScript, and WordPress.</li>
+              <li>Created multimedia learning content to enhance user experience.</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+
+      <article class="content-page" id="portfolio">
+        <header>
+          <h2 class="h2 article-title">Portfolio</h2>
+        </header>
+        <section class="projects"
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+          <div class="service-item">
+            <h3 class="service-item-title">Finance Dashboard</h3>
+            <p class="service-item-text">A React-based dashboard for tracking personal finances.</p>
+          </div>
+          <div class="service-item">
+            <h3 class="service-item-title">AI Image Classifier</h3>
+            <p class="service-item-text">Python tool using TensorFlow to identify objects in images.</p>
+          </div>
+        </section>
+      </article>
+
+      <article class="content-page" id="blog">
+        <header>
+          <h2 class="h2 article-title">Blog</h2>
+        </header>
+        <div class="service-item">
+          <h3 class="service-item-title">The Future of AI</h3>
+          <span>Jan 15, 2026</span>
+          <p class="service-item-text">Exploring how LLMs are changing the development landscape.</p>
+        </div>
+      </article>
+
+      <article class="content-page" id="contact">
+        <header>
+          <h2 class="h2 article-title">Contact</h2>
+        </header>
+        <section class="contact-form">
+          <form action="#" class="form">
+            <input type="text" name="fullname" class="form-input" placeholder="Full name" style="margin-bottom: 15px;">
+            <input type="email" name="email" class="form-input" placeholder="Email address"
+              style="margin-bottom: 15px;">
+            <textarea name="message" class="form-input" placeholder="Your Message"
+              style="margin-bottom: 15px; min-height: 100px;"></textarea>
+            <button class="form-btn" type="submit"><ion-icon name="paper-plane"></ion-icon> Send Message</button>
+          </form>
+        </section>
+      </article>
+
+    </div>
+  </main>
+
+<script>
+    const resumeCtx = document.getElementById('resumeChart').getContext('2d');
+
+    // ENHANCED DATA: Added 'complexity' score and 'stack' info
+    const jobHistory = [
+      { date: 'Oct 23', company: 'BRAD Banish', role: 'Data Analyst', stack: 'Python, SQL', complexity: 2 },
+      { date: 'Nov 23', company: 'Beam Mobility', role: 'Data Analyst', stack: 'Tableau, R', complexity: 2.5 },
+      { date: 'Jun 24', company: 'FrogAsia', role: 'Frontend Dev', stack: 'React, WP', complexity: 3.2 },
+      { date: 'Nov 24', company: 'SHRDC', role: 'ML Engineer', stack: 'OpenCV, YOLO', complexity: 4.5 }, // Big jump
+      { date: 'Present', company: 'Freelance', role: 'Full Stack', stack: 'E2E Dev', complexity: 5.0 }
+    ];
+
+    new Chart(resumeCtx, {
+      type: 'line',
+      data: {
+        labels: jobHistory.map(job => job.date), 
+        datasets: [{
+          // DATA IS NOW DYNAMIC (Not just 1,2,3,4,5)
+          data: jobHistory.map(job => job.complexity), 
+          
+          borderColor: '#1A4314',
+          borderWidth: 3,
+          backgroundColor: 'rgba(26, 67, 20, 0.1)', 
+          fill: false,
+          tension: 0.3, // Slightly sharper curves to show jumps
+          pointBackgroundColor: '#F2C94C', 
+          pointBorderColor: '#1A4314',
+          pointRadius: 6,
+          pointHoverRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: '#1A4314', font: { family: 'Poppins', size: 10, weight: 'bold' } }
+          },
+          y: { 
+            display: false, // Keep hidden, but now the height means "Complexity"
+            min: 1, 
+            max: 6 
+          } 
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            enabled: true,
+            backgroundColor: '#1A4314',
+            titleColor: '#F2C94C',
+            titleFont: { weight: 'bold', size: 13 },
+            bodyColor: '#FDFBF7',
+            bodyFont: { size: 12 },
+            padding: 12,
+            displayColors: false,
+            callbacks: {
+              // LINE 1: Company
+              title: (context) => jobHistory[context[0].dataIndex].company,
+              // LINE 2: Role
+              label: (context) => `Role: ${jobHistory[context.dataIndex].role}`,
+              // LINE 3: Tech Stack (New!)
+              afterLabel: (context) => `Tech: ${jobHistory[context.dataIndex].stack}`
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+  <script>
+    function openPage(pageId) {
+      const overlay = document.getElementById('page-overlay');
+      const dashboard = document.getElementById('bento-dashboard');
+      const socials = document.querySelector('.social-floating');
+
+      // 1. Setup Content
+      const pages = document.querySelectorAll('.content-page');
+      pages.forEach(page => page.style.display = 'none');
+      document.getElementById(pageId).style.display = 'block';
+
+      // 2. Reveal Overlay
+      overlay.style.display = 'block';
+
+      // 3. Trigger Animations (Blur Background + Zoom Overlay)
+      setTimeout(() => {
+        overlay.classList.add('active');
+        dashboard.classList.add('blur-active');
+        socials.classList.add('blur-active');
+      }, 10);
+    }
+
+    function closePage() {
+      const overlay = document.getElementById('page-overlay');
+      const dashboard = document.getElementById('bento-dashboard');
+      const socials = document.querySelector('.social-floating');
+
+      // 1. Remove Animations
+      overlay.classList.remove('active');
+      dashboard.classList.remove('blur-active');
+      socials.classList.remove('blur-active');
+
+      // 2. Hide Overlay after 400ms (Matches CSS Transition)
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, 400);
+    }
+  </script>
+
+  <script>
+    const ctx = document.getElementById('skillsChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['Python', 'Torch', 'CV', 'React', 'PowerBI', 'NLP'],
+        datasets: [{
+          label: 'Experience',
+          data: [4, 3, 3, 2, 3, 3],
+          backgroundColor: 'rgba(242, 201, 76, 0.2)',
+          borderColor: '#F2C94C',
+          borderWidth: 2,
+          pointBackgroundColor: '#1A4314',
+          pointBorderColor: '#F2C94C',
+          pointRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+            pointLabels: { color: '#FDFBF7', font: { size: 11, family: 'Poppins' } },
+            ticks: { display: false, backdropColor: 'transparent' }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            enabled: true,
+            backgroundColor: '#FDFBF7',
+            titleColor: '#1A4314',
+            bodyColor: '#1A4314',
+            callbacks: { label: function (context) { return context.raw + ' Years'; } }
+          }
+        }
+      }
+    });
+  </script>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

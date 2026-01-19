@@ -1,0 +1,318 @@
+:root {
+  /* --- COLOR PALETTE --- */
+  --col-forest:      #1A4314;
+  --col-ivory:       #FDFBF7;
+  --col-yellow:      #F2C94C;
+  --col-sage:        #8EB69B;
+  --col-black-green: #0D260D;
+
+  /* --- VARIABLES --- */
+  --bg-main:       var(--col-yellow);       
+  --card-base:     var(--col-forest);    
+  --text-on-dark:  var(--col-ivory);      
+  --text-on-light: var(--col-forest);      
+  
+  /* --- SETTINGS --- */
+  --ff-poppins: 'Poppins', sans-serif;
+  --card-radius: 24px;
+  --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --- RESET & BASIC SETUP --- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+a { text-decoration: none; }
+li { list-style: none; }
+img, ion-icon, a, button, time, span { display: block; }
+button { font: inherit; background: none; border: none; text-align: left; cursor: pointer; }
+input, textarea { display: block; width: 100%; background: none; font: inherit; }
+html { font-family: var(--ff-poppins); }
+
+body { 
+  background: var(--bg-main); 
+  /* To use your gradient/image instead, uncomment below: */
+  /* background: linear-gradient(135deg, #FF0080 0%, #FFCC00 100%); */
+  /* background-image: url('../images/my-bg.png'); background-size: cover; */
+  
+  color: var(--text-on-light); 
+  height: 100vh; 
+  width: 100vw;
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 20px; 
+  overflow: hidden; 
+  margin: 0;
+}
+
+.main-container {
+  width: 100%;              
+  max-width: 1400px;       
+  height: calc(100vh - 40px); 
+  min-height: 600px;       
+  position: relative;
+  padding-right: 60px; /* Space for floating socials */
+}
+
+/* --- THE GRID --- */
+.bento-grid {
+  display: grid;
+  /* Col 1 (Profile): 1.4fr | Col 2 & 3: 1fr | Col 4 (Blog): 0.6fr */
+  grid-template-columns: 1.4fr 1fr 1fr 0.6fr; 
+  grid-template-rows: repeat(3, 1fr);
+  gap: 20px;
+  height: 100%;
+  width: 100%;
+}
+
+/* --- BLUR EFFECT UTILITIES --- */
+#bento-dashboard, .social-floating {
+    transition: filter 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.4s ease;
+}
+.blur-active {
+    filter: blur(12px) brightness(0.6);
+    transform: scale(0.98);
+    pointer-events: none;
+}
+
+/* --- CARD PLACEMENT --- */
+.profile-card   { grid-column: 1; grid-row: 1 / span 2; }
+.resume-card    { grid-column: 1; grid-row: 3; }
+.portfolio-card { grid-column: 2; grid-row: 1; }
+.skills-card    { grid-column: 3; grid-row: 1; }
+.about-card     { grid-column: 2; grid-row: 2; }
+.contact-card   { grid-column: 3; grid-row: 2; }
+.github-card    { grid-column: 2 / span 2; grid-row: 3; }
+.blog-card      { grid-column: 4; grid-row: 1 / span 3; }
+
+/* --- GENERAL CARD STYLING --- */
+.bento-card {
+  border-radius: var(--card-radius);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 25px -5px rgba(26, 67, 20, 0.1); 
+  border: 1px solid rgba(26, 67, 20, 0.05); 
+}
+
+/* Neon Hover Effect */
+.bento-card:hover {
+  box-shadow: 
+    0 0 15px rgba(255, 255, 255, 0.8),
+    0 0 30px rgba(255, 255, 255, 0.6),
+    0 0 60px rgba(255, 255, 255, 0.4);
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.9);
+  z-index: 20;
+  cursor: pointer; 
+}
+
+/* --- THEMES --- */
+.dark-card    { background: var(--card-base); color: var(--text-on-dark); }
+.green-card   { background: var(--col-sage); color: var(--col-black-green); }
+.grey-card    { background: var(--col-ivory); border: 2px solid var(--col-sage); color: var(--col-black-green); }
+.pink-card    { background: var(--col-forest); color: var(--text-on-dark); }
+.yellow-card  { background: var(--col-yellow); color: var(--col-black-green); }
+.purple-card  { background: linear-gradient(135deg, var(--col-forest), var(--col-black-green)); color: var(--text-on-dark); }
+
+/* --- TYPOGRAPHY & ICONS --- */
+.h2 { font-size: 18px; font-weight: 700; margin: 0; letter-spacing: 0.5px; }
+.card-content { padding: 20px; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+
+.icon-box { 
+  width: 45px; height: 45px; border-radius: 12px; 
+  display: flex; justify-content: center; align-items: center; 
+  font-size: 22px; margin-bottom: 12px; 
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(5px);
+}
+.yellow-card .icon-box, .green-card .icon-box, .grey-card .icon-box { 
+    background: rgba(0,0,0,0.05); color: var(--col-black-green); 
+}
+.big-icon  { font-size: 26px; }
+.huge-icon { font-size: 32px; width: 50px; height: 50px; }
+
+
+/* --- SPECIFIC COMPONENTS --- */
+
+/* 1. Profile (Centered & Tall) */
+.profile-card { padding: 30px 20px; text-align: center; justify-content: center; align-items: center; }
+.profile-header { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; gap: 15px; }
+.avatar-wrapper { position: relative; width: 90px; height: 90px; flex-shrink: 0; }
+.avatar-box { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--col-yellow); overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+
+.profile-info { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.profile-info .name { font-size: 28px; font-weight: 700; margin-bottom: 5px; color: var(--text-on-dark); }
+.profile-info .role { font-size: 13px; color: var(--col-yellow); background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 20px; font-weight: 600; letter-spacing: 1px; margin-bottom: 15px; }
+.separator-short { width: 40px; height: 3px; background: var(--col-yellow); margin-bottom: 15px; border-radius: 2px; }
+.profile-info span { font-size: 14px; line-height: 1.6; color: rgba(253, 251, 247, 0.85); max-width: 90%; }
+
+/* 2. Skills Card (Left Text + Right Chart) */
+.skills-wrapper { 
+  padding: 0; /* Remove padding to maximize space */
+  display: flex; 
+  flex-direction: row; /* Layout: Side-by-Side */
+  align-items: center; 
+  justify-content: space-between;
+  position: relative;
+}
+
+/* The Title on the Left Edge */
+.skills-title {
+  color: var(--col-yellow);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  
+  /* Vertical Text Styling */
+  writing-mode: vertical-rl; 
+  text-orientation: mixed; 
+  transform: rotate(180deg); /* Reads bottom-to-top */
+  
+  padding: 20px 10px; /* Spacing around the text */
+  background: rgba(0,0,0,0.2); /* Slight background to separate it */
+  height: 100%; /* Full height of the card */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The Chart Container on the Right */
+.chart-box {
+  flex: 1;             /* Take up all remaining width */
+  height: 100%;        /* Take up full height */
+  position: relative;  
+  min-width: 0;        /* Prevents overflow */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;       /* Padding around chart */
+}
+
+/* Ensure chart stays contained */
+.skills-wrapper canvas { 
+  width: 100% !important; 
+  height: 100% !important; 
+  max-height: 150px; /* slightly smaller to fit nicely */
+}
+
+/* 3. GitHub */
+.github-card { padding: 0 !important; position: relative; }
+.github-card .github-header { 
+  position: absolute; top: 20px; left: 20px; z-index: 2; 
+  background: rgba(26, 67, 20, 0.85); padding: 6px 12px; border-radius: 20px; 
+  backdrop-filter: blur(4px); box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.github-header .icon-text { display: flex; align-items: center; gap: 8px; color: var(--col-yellow); }
+.github-header ion-icon { font-size: 18px; margin: 0; }
+.github-header span { font-size: 14px; font-weight: 600; line-height: 1; }
+.github-chart { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 10px; padding-top: 40px; }
+.github-chart img { width: 100%; height: 100%; object-fit: contain; opacity: 0.9; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); }
+
+/* 4. Blog */
+.blog-card { background: var(--col-sage); }
+.vertical-text { 
+  writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); 
+  font-size: 42px; font-weight: 800; letter-spacing: 4px; color: var(--col-black-green);
+  opacity: 0.8; flex: 1; text-align: center;
+}
+.blog-card .icon-box { margin-top: auto; margin-bottom: 0; background: rgba(0,0,0,0.1); }
+
+
+/* --- PAGE OVERLAY (SMOOTH) --- */
+.page-overlay {
+  position: fixed; inset: 20px; z-index: 200;
+  background: var(--col-ivory); border-radius: 30px; border: 4px solid var(--col-forest);
+  box-shadow: 0 25px 50px -12px rgba(26, 67, 20, 0.5);
+  padding: 40px; overflow-y: auto;
+  
+  /* Initial State: Invisible */
+  opacity: 0; visibility: hidden; transform: scale(0.95) translateY(20px);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Active State: Visible (Triggered by JS) */
+.page-overlay.active { opacity: 1; visibility: visible; transform: scale(1) translateY(0); }
+
+.back-btn {
+    background: var(--col-forest); color: var(--text-on-dark); padding: 12px 24px;
+    border-radius: 12px; display: inline-flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 600; margin-bottom: 40px; border: none;
+}
+.back-btn:hover { background: var(--col-yellow); color: var(--col-black-green); }
+
+/* Scrollbars */
+.page-overlay::-webkit-scrollbar { width: 8px; }
+.page-overlay::-webkit-scrollbar-track { background: transparent; }
+.page-overlay::-webkit-scrollbar-thumb { background: var(--col-sage); border-radius: 10px; }
+
+
+/* --- RESUME INTERNAL STYLES --- */
+.resume-header {
+    display: flex; justify-content: space-between; align-items: center; width: 100%;
+    margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid var(--col-sage);
+}
+.header-left { display: flex; align-items: center; gap: 15px; }
+.header-left .icon-box { background: var(--col-forest); color: var(--col-yellow); margin-bottom: 0; }
+.header-left .h3 { font-size: 20px; color: var(--col-forest); font-weight: 700; margin: 0; }
+
+.download-btn {
+    background: var(--col-yellow); color: var(--col-black-green); white-space: nowrap; margin-left: auto;
+    padding: 10px 20px; border-radius: 12px; font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px; transition: var(--transition);
+    border: 1px solid var(--col-forest); box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.download-btn:hover { background: var(--col-forest); color: var(--col-ivory); transform: translateY(-2px); }
+
+.timeline-item { margin-bottom: 35px; padding-left: 30px; border-left: 2px solid var(--col-sage); position: relative; }
+.timeline-item::before {
+    content: ""; position: absolute; top: 5px; left: -7px; width: 12px; height: 12px;
+    background: var(--col-yellow); border: 2px solid var(--col-forest); border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--col-ivory);
+}
+.timeline-item-title { font-size: 18px; font-weight: 700; color: var(--col-forest); margin-bottom: 2px; }
+.timeline-company { display: block; font-size: 14px; font-weight: 600; color: var(--col-black-green); margin-bottom: 4px; }
+.timeline-date {
+    display: inline-block; font-size: 12px; background: rgba(26, 67, 20, 0.1);
+    color: var(--col-forest); padding: 4px 10px; border-radius: 12px; margin-bottom: 12px; font-weight: 500;
+}
+.timeline-list-bullets { padding-left: 15px; }
+.timeline-list-bullets li { list-style-type: disc; font-size: 14px; color: #444; line-height: 1.6; margin-bottom: 8px; }
+.timeline-list-bullets li::marker { color: var(--col-sage); }
+
+
+/* --- SOCIAL ICONS --- */
+.social-floating { 
+  position: fixed; right: 25px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 20px; z-index: 100; 
+}
+.social-bubble { 
+  width: 50px; height: 50px; background: var(--col-forest); border-radius: 50%;
+  display: flex; justify-content: center; align-items: center; font-size: 22px; color: var(--col-yellow);
+  box-shadow: 0 5px 15px rgba(26, 67, 20, 0.2); border: 2px solid var(--col-ivory);
+  transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.social-bubble:hover { transform: scale(1.25); background: var(--col-yellow); color: var(--col-forest); }
+
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 1024px) {
+  .main-container { height: auto; max-height: none; width: 100%; padding-right: 0; }
+  .bento-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .profile-card, .resume-card, .portfolio-card, .about-card, .skills-card, .contact-card, .github-card, .blog-card { grid-column: auto; grid-row: auto; }
+  .github-card { grid-column: span 2; min-height: 150px;}
+  .social-floating { position: fixed; bottom: 20px; top: auto; right: 50%; transform: translateX(50%); flex-direction: row; }
+  .vertical-text { writing-mode: horizontal-tb; transform: none; font-size: 24px; margin: 0; }
+  .blog-card { min-height: 150px; }
+  .blog-card .card-content { flex-direction: row; justify-content: space-between; padding: 30px;}
+}
+
+@media (max-width: 600px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .github-card { grid-column: span 1; }
+  .page-overlay { inset: 0; border-radius: 0; border: none; padding: 20px; }
+  .resume-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+  .download-btn { width: 100%; justify-content: center; margin-left: 0; }
+  .timeline-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
